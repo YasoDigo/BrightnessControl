@@ -421,10 +421,8 @@ impl App {
         // Repeaters are laid out lazily and a window that grows after its
         // first frame keeps the new area unpainted. So: lay it out once off
         // screen, then show it again at its real size and place.
-        // Anchored to the tray icon's screen, like the panel.
-        let anchor = crate::shell::tray_rect()
-            .map(|r| POINT { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 })
-            .unwrap_or_else(winutil::cursor_pos);
+        // The taskbar corner of the screen the mouse is on, like the panel.
+        let anchor = winutil::cursor_pos();
         self.menu_opened = Instant::now();
         let opened = self.menu_opened;
         self.menu.window().set_position(PhysicalPosition::new(-32000, -32000));
@@ -687,10 +685,9 @@ impl App {
         }
         self.session.refresh();
         self.update_values();
-        let anchor = crate::shell::tray_rect()
-            .map(|r| POINT { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 })
-            .unwrap_or_else(winutil::cursor_pos);
-        let area = winutil::monitor_at(anchor);
+        // The screen the mouse is on: a tray click is on the tray's screen,
+        // and a shortcut opens wherever you are working (or can see).
+        let area = winutil::monitor_at(winutil::cursor_pos());
         let (w, h) = self.size();
         let win = self.flyout.window();
         win.set_size(LogicalSize::new(w, h));

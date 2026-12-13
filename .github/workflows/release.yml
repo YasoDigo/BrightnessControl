@@ -34,5 +34,5 @@ jobs:
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           name: BrightnessControl ${{ inputs.tag || github.ref_name }}
-          files: target/release/*.exe
+          files: target/release/BrightnessControl.exe
           generate_release_notes: true

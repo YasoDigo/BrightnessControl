@@ -179,11 +179,6 @@ fn tray_icon_rect() -> Option<RECT> {
     unsafe { Shell_NotifyIconGetRect(&id).ok() }
 }
 
-/// Public for the UI: where the tray icon is (to anchor popups).
-pub fn tray_rect() -> Option<RECT> {
-    tray_icon_rect()
-}
-
 fn inside(r: &RECT, p: POINT) -> bool {
     p.x >= r.left && p.x < r.right && p.y >= r.top && p.y < r.bottom
 }
